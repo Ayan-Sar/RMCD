@@ -1,0 +1,162 @@
+# RMCD Default Configuration
+# Riemannian Manifold Change Detection
+# IEEE Transactions on Geoscience and Remote Sensing
+
+# ============================================================
+# Manifold Construction Parameters
+# ============================================================
+manifold:
+  # Gradient bandwidth (σ_g): Controls sensitivity to gradient magnitude
+  # Higher values = more uniform metrics, lower values = sharper edge awareness
+  gradient_bandwidth: 20.0
+  
+  # Gradient weight (α): Anisotropy strength in metric tensor
+  # α = 0 gives isotropic metric, α > 0 adds edge-aligned anisotropy
+  gradient_weight: 0.5
+  
+  # Smoothing bandwidth for metric refinement
+  metric_smoothing_sigma: 2.0
+
+# ============================================================
+# Graph Laplacian Parameters
+# ============================================================
+graph:
+  # Spatial bandwidth (σ_s): Controls spatial neighborhood extent
+  # Typical range: [2, 10], default: 5
+  spatial_bandwidth: 5.0
+  
+  # Spectral bandwidth (σ_c): Controls spectral similarity threshold
+  # Typical range: [0.1, 1.0], default: 0.5
+  spectral_bandwidth: 0.5
+  
+  # Number of nearest neighbors for k-NN graph
+  # Typical range: [8, 32], default: 16
+  k_neighbors: 16
+
+# ============================================================
+# Spectral Decomposition Parameters
+# ============================================================
+spectral:
+  # Number of eigenvectors (K): Embedding dimensionality
+  # Typical range: [10, 100], default: 30
+  num_eigenvectors: 30
+  
+  # Diffusion time (t): Controls diffusion scale
+  # Small t = local structure, large t = global structure
+  # Typical range: [1, 10], default: 3
+  diffusion_time: 3.0
+  
+  # Eigensolver backend: 'arpack' (default) or 'lobpcg'
+  eigensolver: 'arpack'
+  
+  # Eigensolver tolerance
+  eigensolver_tol: 1.0e-6
+  
+  # Maximum iterations for eigensolver
+  eigensolver_maxiter: 1000
+
+# ============================================================
+# Tangent Space Alignment Parameters
+# ============================================================
+alignment:
+  # Tangent space dimension (d): Number of principal components
+  # Typical range: [5, 20], default: 10
+  tangent_dim: 10
+  
+  # Reference point selection strategy
+  # Options: 'center', 'stable', 'mean'
+  reference_strategy: 'center'
+  
+  # Neighborhood radius for tangent space computation (as fraction of image)
+  neighborhood_fraction: 0.1
+
+# ============================================================
+# Change Detection Parameters
+# ============================================================
+detection:
+  # Threshold method: 'otsu', 'percentile', or 'statistical'
+  threshold_method: 'otsu'
+  
+  # Percentile value (if method='percentile')
+  percentile: 95
+  
+  # Significance level (if method='statistical')
+  alpha: 0.05
+  
+  # Multi-scale diffusion times (for multi-scale analysis)
+  multiscale_times: [1.0, 2.0, 4.0, 8.0]
+  
+  # Whether to use multi-scale analysis
+  use_multiscale: true
+  
+  # Multi-scale weighting method: 'uniform' or 'adaptive'
+  multiscale_weighting: 'adaptive'
+
+# ============================================================
+# Post-processing Parameters
+# ============================================================
+postprocessing:
+  # Morphological erosion kernel size
+  erosion_kernel: 3
+  
+  # Morphological dilation kernel size
+  dilation_kernel: 3
+  
+  # Minimum connected component area (pixels)
+  min_area: 50
+  
+  # Whether to apply morphological operations
+  apply_morphology: true
+  
+  # Whether to filter small components
+  filter_small_components: true
+
+# ============================================================
+# Preprocessing Parameters
+# ============================================================
+preprocessing:
+  # Normalization method: 'zscore', 'minmax', or 'none'
+  normalization: 'zscore'
+  
+  # Whether to apply co-registration
+  coregister: false
+  
+  # Patch-based processing for large images
+  use_patches: false
+  patch_size: 512
+  patch_stride: 256
+
+# ============================================================
+# Experiment Settings
+# ============================================================
+experiment:
+  # Random seed for reproducibility
+  seed: 42
+  
+  # Number of parallel workers
+  num_workers: 4
+  
+  # Device: 'cpu' or 'cuda' (for future GPU acceleration)
+  device: 'cpu'
+  
+  # Verbosity level: 0=silent, 1=progress, 2=debug
+  verbose: 1
+  
+  # Whether to save intermediate results
+  save_intermediates: false
+
+# ============================================================
+# Output Settings
+# ============================================================
+output:
+  # Output directory for results
+  output_dir: 'results'
+  
+  # Save format for change maps: 'png', 'tiff', or 'npy'
+  save_format: 'png'
+  
+  # Whether to save visualizations
+  save_visualizations: true
+  
+  # Whether to save metrics to JSON
+  save_metrics: true

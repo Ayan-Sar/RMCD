@@ -1,0 +1,25 @@
+# LEVIR-CD Dataset Configuration
+# Optimized parameters for building change detection at 0.5m resolution
+
+# Inherit from default and override specific values
+_base_: 'default.yaml'
+
+# Dataset-specific optimizations
+manifold:
+  gradient_bandwidth: 20.0
+  gradient_weight: 0.5
+
+graph:
+  spatial_bandwidth: 5.0
+  spectral_bandwidth: 0.5
+  k_neighbors: 16
+
+spectral:
+  num_eigenvectors: 30
+  diffusion_time: 3.0
+
+alignment:
+  tangent_dim: 10
+
+# Expected performance (from paper):
+# F1: 89.47%, IoU: 80.98%, OA: 98.76%

@@ -1,0 +1,23 @@
+# WHU-CD Dataset Configuration
+# Optimized for very high resolution (0.075m) building change detection
+
+_base_: 'default.yaml'
+
+manifold:
+  gradient_bandwidth: 18.0
+  gradient_weight: 0.6
+
+graph:
+  spatial_bandwidth: 4.0
+  spectral_bandwidth: 0.4
+  k_neighbors: 12
+
+spectral:
+  num_eigenvectors: 25
+  diffusion_time: 2.5
+
+alignment:
+  tangent_dim: 8
+
+# Expected performance (from paper):
+# F1: 86.34%, IoU: 75.97%, OA: 98.21%
